@@ -1,0 +1,1 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heaven Agro Farm</title><meta http-equiv="refresh" content="0;url=heaven-app.html"><script>location.replace("heaven-app.html"+location.hash)</script></head><body><a href="heaven-app.html">Open Heaven Agro Farm</a></body></html>
