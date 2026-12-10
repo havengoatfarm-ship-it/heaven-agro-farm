@@ -390,6 +390,8 @@ select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;ba
 <div class="bar"><button class="back" id="back" type="button" style="display:none">‹ Back</button><h1 id="ttl">Heaven Agro Farm</h1>
 <button class="mbtn" id="xMenuBtn" type="button" aria-label="More options" style="display:none">⋮</button>
 <button class="mbtn" id="slMenuBtn" type="button" aria-label="More options" style="display:none">⋮</button>
+<button class="mbtn" id="hmBtn" type="button" aria-label="Menu">⋮</button>
+<div class="xmenu" id="hmMenu"><button type="button" id="hBackup">💾 Backup</button><button type="button" id="hRestore">♻️ Restore</button><button type="button" id="hTeam" style="display:none">👥 Team &amp; Access</button><button type="button" id="hOut" style="display:none">🚪 Sign out</button></div>
 <button class="mbtn" id="pdfMenuBtn" type="button" aria-label="More options" style="display:none">⋮</button>
 <div class="xmenu" id="pdfMenu"><button type="button" id="mPdf">📄 Download PDF</button><button type="button" id="mRmSeason" style="display:none">🗑️ Remove this season (started by mistake)</button></div>
 <div class="xmenu" id="slMenu"><button type="button" id="mFarm">🏠 Farm Goats</button><button type="button" id="mTeeth">🦷 Goats by teeth</button><button type="button" id="mRate">⚖️ Selling rate by weight</button></div>
@@ -408,7 +410,6 @@ select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;ba
   <button class="big sale" id="goSale" type="button"><span class="bt">Goat Sale Dashboard</span><span class="bs" id="cSale">0 goats</span></button>
   <button class="big pu" id="goPu" type="button"><span class="bt">Purchasing Account</span><span class="bs" id="cPu">Start a purchase trip</span></button>
   </div>
-  <div class="hfoot"><button class="hlink" id="hBackup" type="button">💾 Backup</button><button class="hlink" id="hRestore" type="button">♻️ Restore</button><button class="hlink" id="hTeam" type="button" style="display:none">👥 Team &amp; Access</button><button class="hlink" id="hOut" type="button" style="display:none">🚪 Sign out</button></div>
   <div class="card" id="rsBox" style="display:none"><h2>♻️ Restore backup</h2><div class="info" id="rsTxt"></div><div class="acts"><button class="btn" id="rsGo" type="button">Replace everything with this backup</button><button class="x" id="rsNo" type="button">Cancel</button></div></div>
   <input type="file" id="rsFile" accept=".json,application/json" style="display:none">
 </section>
@@ -983,7 +984,7 @@ function fixTypes(){D.goats.forEach(function(g){var s=byDate(g);var hasReg=s.som
 /* navigation */
 function go0(v){
   view=v;armed=null;fsMenu=null;document.documentElement.setAttribute("data-grp",v==="home"?"":(v==="vac"||v==="vacd"||v==="punch")?"vac":(v==="sale"||v==="teeth"||v==="sold"||v==="soldout"||v==="stv"||v==="srv"||v==="sg")?"sale":["pu","pud"].indexOf(v)>=0?"pu":["exp","expm","pp","pl"].indexOf(v)>=0?"exp":grp);
-  $("xMenuBtn").style.display=v==="exp"?"":"none";$("slMenuBtn").style.display=v==="sale"?"":"none";$("slMenu").className="xmenu";$("pdfMenuBtn").style.display=(v==="expm"||v==="pu"||v==="pud"||v==="ai")?"":"none";$("pdfMenu").className="xmenu";$("mPdf").style.display=v==="ai"?"none":"";$("mRmSeason").style.display=v==="ai"?"":"none";$("ppDrawer").className="";$("plDrawer").className="";$("plMenuBtn").style.display=v==="pl"?"":"none";$("xMenu").className="xmenu";
+  $("xMenuBtn").style.display=v==="exp"?"":"none";$("slMenuBtn").style.display=v==="sale"?"":"none";$("slMenu").className="xmenu";$("pdfMenuBtn").style.display=(v==="expm"||v==="pu"||v==="pud"||v==="ai")?"":"none";$("hmBtn").style.display=v==="home"?"":"none";$("hmMenu").className="xmenu";$("pdfMenu").className="xmenu";$("mPdf").style.display=v==="ai"?"none":"";$("mRmSeason").style.display=v==="ai"?"":"none";$("ppDrawer").className="";$("plDrawer").className="";$("plMenuBtn").style.display=v==="pl"?"":"none";$("xMenu").className="xmenu";
   ["home","male","reg","mon","gd","det","ai","pal","fsaved","preg","fadd","fdel","exp","expm","pp","pl","vac","vacd","punch","sale","teeth","sold","soldout","stv","srv","pu","pud","team","sg"].forEach(function(n){$("v-"+n).className="sec"+(n===v?" on":"")});
   $("ttl").textContent=v==="det"?"Goat "+cur:v==="pal"?"Palai · Goat "+cur:v==="fdel"?"Delivery Report · Goat "+cur:v==="vacd"?((vType(vcur)||{name:"Vaccine"}).name+" vaccine"):v==="sg"?("Goat No. "+sgCur):v==="pud"?(puTrip()?puTrip().name:"Trip"):v==="teeth"?(tcur+" Teeth · "+(tloc==="mandi"?"Mandi":"Farm")):v==="expm"?xname(xcur):v==="male"?GN():v==="reg"&&grp==="female"?"Add Female Goats":TITLES[v];
   $("back").style.display=v==="home"?"none":"";
@@ -1017,7 +1018,7 @@ function go(v){
   go0(v);
 }
 function layers(){
-  return $("cam").classList.contains("on")||$("ov").classList.contains("on")||$("cal").classList.contains("on")||$("sheet").classList.contains("on")||!!$("ppDrawer").className||!!$("plDrawer").className||$("slMenu").className!=="xmenu"||$("xMenu").className!=="xmenu"||$("pdfMenu").className!=="xmenu"||(view==="sale"&&(mvMode||slTab==="farm"));
+  return $("cam").classList.contains("on")||$("ov").classList.contains("on")||$("cal").classList.contains("on")||$("sheet").classList.contains("on")||!!$("ppDrawer").className||!!$("plDrawer").className||$("slMenu").className!=="xmenu"||$("xMenu").className!=="xmenu"||$("pdfMenu").className!=="xmenu"||$("hmMenu").className!=="xmenu"||(view==="sale"&&(mvMode||slTab==="farm"));
 }
 var hT=null;
 function hLayerSync(){clearTimeout(hT);hT=setTimeout(hLayerSync0,40)}
@@ -1032,13 +1033,13 @@ function hLayerSync0(){
 function closeLayers(){
   if($("cam").classList.contains("on"))stopCam();
   $("ov").className="";$("cal").className="";$("sheet").className="";
-  $("ppDrawer").className="";$("plDrawer").className="";$("slMenu").className="xmenu";$("xMenu").className="xmenu";$("pdfMenu").className="xmenu";
+  $("ppDrawer").className="";$("plDrawer").className="";$("slMenu").className="xmenu";$("xMenu").className="xmenu";$("pdfMenu").className="xmenu";$("hmMenu").className="xmenu";
   if(mvMode)mvEnd();
   if(view==="sale"&&slTab==="farm")setTab("mandi");
 }
 function doBack(){if(hOv||hStack.length>1)history.back()}
 $("back").onclick=doBack;
-["cam","ov","cal","sheet","ppDrawer","plDrawer","slMenu","xMenu","pdfMenu"].forEach(function(id){try{new MutationObserver(hLayerSync).observe($(id),{attributes:true,attributeFilter:["class"]})}catch(e){}});
+["cam","ov","cal","sheet","ppDrawer","plDrawer","slMenu","xMenu","pdfMenu","hmMenu"].forEach(function(id){try{new MutationObserver(hLayerSync).observe($(id),{attributes:true,attributeFilter:["class"]})}catch(e){}});
 window.addEventListener("popstate",function(e){
   if(hIgnore>0){hIgnore--;return}
   hBusy=true;
@@ -2180,6 +2181,9 @@ function pdfTrip(){
   rows.push(["Total","",inrf(o.spent),inrf(o.taken),inrf(o.left)]);
   tblPdf({title:t.name+"  ·  Purchasing Account",lines:["Amount taken: "+inrf(o.taken)+"   |   Spent: "+inrf(o.spent)+"   |   Money left: "+inrf(o.left),"Trip date: "+fmtD(t.d)+"   |   Date: "+fmtD(today())],head:["Date","Particulars","Spent","Taken","Balance"],rows:rows,foot:1,file:pdfName(t.name)});
 }
+$("hmBtn").onclick=function(e){e.stopPropagation();$("hmMenu").className=$("hmMenu").className==="xmenu on"?"xmenu":"xmenu on"};
+document.addEventListener("click",function(e){if(!e.target.closest("#hmMenu"))$("hmMenu").className="xmenu"});
+["hBackup","hRestore","hTeam","hOut"].forEach(function(id){$(id).addEventListener("click",function(){$("hmMenu").className="xmenu"})});
 $("pdfMenuBtn").onclick=function(e){e.stopPropagation();if(armed==="su")armed=null;$("mRmSeason").textContent="🗑️ Remove this season (started by mistake)";$("pdfMenu").className=$("pdfMenu").className==="xmenu on"?"xmenu":"xmenu on"};
 document.addEventListener("click",function(e){if(!e.target.closest("#pdfMenu"))$("pdfMenu").className="xmenu"});
 $("mRmSeason").onclick=function(e){
@@ -2865,7 +2869,7 @@ function clGate(){
   clLogin(null);
   var map={goMale:"male",goFemale:"female",goExp:"exp",goVac:"vac",goSale:"sale",goPu:"pu"};
   Object.keys(map).forEach(function(id){$(id).style.display=clPm(map[id])==="none"?"none":""});
-  $("hTeam").style.display=CL.admin?"":"none";$("hOut").style.display="";
+  $("hTeam").style.display=CL.admin?"":"none";$("hRestore").style.display=CL.admin?"":"none";$("hOut").style.display="";
   CL_SUBS.forEach(function(x){var lv=clEff(x.sec,x.id);x.el.forEach(function(id){var e=$(id);if(e)e.style.display=lv==="none"?"none":""})});
   var vi=clViewInfo(view);
   if((view==="team"&&!CL.admin)||(vi&&clEff(vi.sec,vi.sub)==="none"))clGo("home");
